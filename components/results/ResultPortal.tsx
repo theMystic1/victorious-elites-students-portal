@@ -240,7 +240,7 @@ export default function ResultPortal() {
       const doc = await getMyResults(studentId, termId);
 
       const result = doc?.data?.data;
-      // console.log(result);
+      console.log(result);
 
       setResults({
         ratings: result?.ratings,

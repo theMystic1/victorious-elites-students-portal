@@ -219,7 +219,7 @@ export default function ReportSheet({
     signedBy,
     signedDate,
   } = results;
-  // console.log(results);
+  console.log(results);
 
   return (
     <div className="bg-neutral-100 py-6 ">
@@ -495,10 +495,15 @@ export default function ReportSheet({
               />
 
               <div className="mt-10 grid grid-cols-2 gap-12">
-                <LineField label="DATE:" value={formatDate(signedDate)} />
+                <LineField
+                  label="DATE:"
+                  value={signedDate && formatDate(signedDate)}
+                />
                 <LineField
                   label="SIGNED BY:"
-                  value={`${signedBy?.firstName} ${signedBy?.lastName}`}
+                  value={
+                    signedBy && `${signedBy?.firstName} ${signedBy?.lastName}`
+                  }
                   italics
                 />
               </div>
@@ -511,7 +516,7 @@ export default function ReportSheet({
         @media print {
           html,
           body {
-            background: white !important;
+            background: #d7a4a4 !important;
           }
         }
       `}</style>
